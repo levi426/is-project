@@ -1,2 +1,7 @@
 venv/
 __pycache__/
+.venv/
+pdf_detector/data/raw/
+pdf_detector/data/*.zip
+*.zip
+pdf_detector/artifacts/quick/
