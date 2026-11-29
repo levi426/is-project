@@ -10,6 +10,10 @@ from pdf_detector.shared.contract import (
 )
 
 
+# Features the extractor cannot reproduce (parity check, Nov 28): dropped.
+PARITY_DROP = ["Headerlength", "/S", "/Font"]
+
+
 def _read(path):
     try:
         return pd.read_csv(path)
@@ -34,7 +38,8 @@ def load_dataset(clean_csv, malicious_csv):
     for f in FEATURES:
         df[f] = df[f].map(lambda v, f=f: normalize_value(f, v))
 
-    feature_names = [f for f in FEATURES if df[f].nunique() > 1]
+    feature_names = [f for f in FEATURES
+                     if df[f].nunique() > 1 and f not in PARITY_DROP]
     dropped = [f for f in FEATURES if f not in feature_names]
     print("dropped constant columns:", dropped or "none")
 
